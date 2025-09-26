@@ -21,10 +21,13 @@ end
 ENV['RAILS_ENV'] = 'test'
 
 require 'rails/version'
-if ::Rails::VERSION::MAJOR == 6
+case ::Rails::VERSION::MAJOR
+when 6
   require File.expand_path('dummy6/config/environment.rb',  __dir__)
-else
+when 7
   require File.expand_path('dummy7/config/environment.rb',  __dir__)
+when 8
+  require File.expand_path('dummy8/config/environment.rb',  __dir__)
 end
 
 require 'pry'
